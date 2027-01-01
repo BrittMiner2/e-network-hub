@@ -1,0 +1,38 @@
+name: Android Hub APK
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Hub 1.1.7 source release asset
+        run: |
+          curl -L -o hub.zip https://github.com/BrittMiner2/e-network-hub/releases/download/source-1.1.7-2027-01-01/e-network-hub-source-1.1.7-2027-01-01.zip
+          mkdir hub && unzip -q hub.zip -d hub
+          ls hub
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: hub/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install and test
+        working-directory: hub
+        run: |
+          npm ci
+          npm run typecheck
+          npm run test:logic
+      - name: Build APK
+        working-directory: hub/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          find app/build/outputs -name "*.apk" -print
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e-network-hub-1.1.7-vc9-apk
+          path: hub/android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
