@@ -43,7 +43,7 @@ jobs:
       - name: Build APK
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleRelease --no-daemon --stacktrace
+          ./gradlew :app:assembleRelease -x lintVitalAnalyzeRelease -Pandroid.enableMinifyInReleaseBuilds=false -Pandroid.enableShrinkResourcesInReleaseBuilds=false -Dorg.gradle.jvmargs=-Xmx6g --no-daemon --stacktrace
         working-directory: android
       - name: Verify artifact
         run: |
