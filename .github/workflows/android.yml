@@ -1,38 +1,66 @@
 name: Android Hub APK
+# Builds the source in this repo at the checked-out commit.
+# Never download a source-release zip here: run 53190048956 failed in 25s
+# because that zip shipped zero PNGs (no icon, no emoji pack, no mipmaps)
+# and the logic suite correctly refused it. Source lands on main first,
+# then this workflow builds exactly that source.
 on:
+  push: { branches: [main], tags: ['v*'] }
+  pull_request:
   workflow_dispatch:
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+permissions: { contents: read }
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - name: Download Hub 1.1.7 source release asset
+      - uses: actions/checkout@v5
+      - name: Source integrity gate
         run: |
-          curl -L -o hub.zip https://github.com/BrittMiner2/e-network-hub/releases/download/source-1.1.7-2027-01-01/e-network-hub-source-1.1.7-2027-01-01.zip
-          mkdir hub && unzip -q hub.zip -d hub
-          ls hub
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: hub/package-lock.json
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - name: Install and test
-        working-directory: hub
+          set -eu
+          test -f assets/icon.png
+          test "$(ls assets/emoji/*.png | wc -l)" -eq 16
+          test -n "$(find android/app/src/main/res -name '*.png' -print -quit)"
+          test -f android/app/debug.keystore
+          test -f package-lock.json
+          echo "source gate clean: icon, 16 emoji png, android res png, debug keystore, lockfile"
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Logic suite
+        run: npm run test:logic
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17, cache: gradle }
+      - name: Version gate
         run: |
-          npm ci
-          npm run typecheck
-          npm run test:logic
+          grep -q '"version": "1.1.7"' app.json
+          grep -q 'versionCode 9' android/app/build.gradle
+          grep -q 'versionName "1.1.7"' android/app/build.gradle
       - name: Build APK
-        working-directory: hub/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
-          find app/build/outputs -name "*.apk" -print
-      - uses: actions/upload-artifact@v4
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace
+        working-directory: android
+      - name: Verify artifact
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          test -f "$APK"
+          BT="$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)"
+          "$BT/aapt" dump badging "$APK" | grep -E "package:|versionCode='9'|versionName='1.1.7'"
+          # Release buildType is signed with the debug keystore (see
+          # android/app/build.gradle); label it honestly, never as Play-ready.
+          "$BT/apksigner" verify --print-certs "$APK" | grep -E 'Signer #1 certificate (DN|SHA-256)'
+          ls -l "$APK"
+          sha256sum "$APK" | tee "$APK.sha256"
+      - uses: actions/upload-artifact@v6
         with:
           name: e-network-hub-1.1.7-vc9-apk
-          path: hub/android/app/build/outputs/apk/**/*.apk
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/apk/release/app-release.apk.sha256
           if-no-files-found: error
+          retention-days: 30

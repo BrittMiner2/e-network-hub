@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy; The E Network</title>
+<meta name="description" content="Privacy policy for The E Network app by AerickM. Local saves, no account, no payment taken in the app, live public market and news feeds named plain.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #05050d; color: #f4f1e6; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; color: #ffd75e; }
+  h2 { font-size: 1.25rem; margin: 36px 0 8px; color: #7df0c8; }
+  p, li { font-size: 1rem; }
+  .meta { color: #b9b4a3; margin-top: 0; }
+  .short { border: 1px solid #3a3a55; border-radius: 14px; padding: 16px 20px; background: #0d0d1d; }
+  a { color: #7dd8f0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border: 1px solid #3a3a55; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { color: #ffd75e; }
+  footer { margin-top: 48px; color: #b9b4a3; font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy Policy; The E Network</h1>
+<p class="meta">The E Network app (Android package com.thenetwork.hub), by AerickM, The E Network. Last updated January 1, 2027.</p>
+
+<div class="short">
+<p><strong>The short version, plain and exact.</strong> The app needs no account and takes no payment. Your progress, profiles and settings save on your device, not on our server; we run no server for this app and collect no analytics. Two live boards fetch public market prices and public headlines, and like any web request those fetches show the feed provider your IP address and standard request headers. That is the whole flow; the rest of this page names every part of it.</p>
+</div>
+
+<h2>No account, no payment, no ads</h2>
+<p>There is no sign-up, no login and no user account in this app, so there is no account data to collect, sell or delete on a server. No payment is taken in the app; the shop cart and order records hold launch prices on your device only and expire unpaid. The app carries no advertising, no analytics upload and no advertising ID, and we do not sell personal data.</p>
+
+<h2>What stays on your device</h2>
+<p>The app stores the following in its private storage on your device only:</p>
+<ul>
+<li>Game progress and local profiles, including profile names you type, points, cards, skills and settings.</li>
+<li>Shop cart and order records, with no payment details.</li>
+<li>The last live market board and headlines it fetched, with their fetch times, restored labelled stale when you are offline and dropped when they grow too old to dress as current.</li>
+<li>A public wallet address you paste for read-only mirroring, if you paste one. The hub never asks for a seed phrase, private key or wallet password, and rejects seed-shaped and key-shaped pastes.</li>
+<li>Heartbeat data you paste, and opt-in coarse device perk buckets (maker, tier, and carrier and plan buckets you select yourself). Never IMEI, IMSI, ICCID, phone number, SIM data, location or carrier account access.</li>
+<li>Save backup and recovery copies the app keeps beside your save so a corrupt or overwritten save can heal, including a bounded quarantined copy of a corrupt save kept on the device for recovery.</li>
+</ul>
+<p>None of this is uploaded to us. We cannot see it, and clearing the app storage or uninstalling the app removes it from the device, subject to the Android backup note below and to any export code you already shared.</p>
+
+<h2>Live boards; the one automatic web flow</h2>
+<p>The market and news boards fetch public data automatically when they are on screen, the market board about every 60 seconds and the news wire about every 5 minutes, backing off when a provider rate-limits or a fetch fails:</p>
+<table>
+<tr><th>Board</th><th>Provider</th><th>What the request carries</th></tr>
+<tr><td>Market prices</td><td>CoinGecko public markets API (api.coingecko.com)</td><td>A fixed list of public coin ids. No account, save or personal data.</td></tr>
+<tr><td>Headlines</td><td>CoinDesk, Cointelegraph, Decrypt and BBC Business RSS feeds</td><td>The feed address only. No account, save or personal data.</td></tr>
+</table>
+<p>Like any web request, each fetch shows the provider your IP address, which can indicate your approximate location, plus standard request headers such as your device user agent and the time of the request. The providers handle that information under their own privacy policies, including any logs they keep; we do not receive it and cannot delete their logs for you. All feed requests use HTTPS. If you do not want the boards to fetch, use the app offline; the games and your saves keep working, and the boards show their last dated print labelled stale.</p>
+
+<h2>Links, shares and doors you tap</h2>
+<p>Some buttons open things outside the app, only when you tap them: channel links (Facebook, X, Discord, E Rainbow pages on GitHub), a news story at its source, an official claim checker, or your mail app addressed to us, where nothing is written or sent until you write it and tap send. Those destinations see your IP address and headers under their own policies, like any site you visit. Verify the domain before signing or paying anything there.</p>
+<p>Share buttons use your device share sheet and send only what the button names, only where you send it: a save export code, an opponent snapshot code, an emoji name and install route, an order packet, or a draft packet. Anyone holding a save export code can import that progress, so keep codes private; a code already shared cannot be recalled by us.</p>
+<p>If you linked a public read-only wallet address and tap an E Rainbow route, that public address rides along as a route parameter into the E Rainbow app. No seed, key or funds ride with it, and every signature happens inside E Rainbow, never in this app.</p>
+
+<h2>Permissions</h2>
+<p>The Android app declares two permissions: internet, for the live boards and links, and vibrate. Legacy external-storage permissions are explicitly removed. There is no storage, location, camera, microphone, contacts or notification permission. Your saves live in the app private directory, which needs no permission.</p>
+
+<h2>Android backup</h2>
+<p>The app allows Android Auto Backup. If that device setting is on, Android may back up app data, which can include your saves and settings, to your own Google account under Google terms, and restore it on a new device. That is your device setting, not our server; you can turn it off in your Android settings, and backups already made are managed in your Google account.</p>
+
+<h2>E Play Rewards stays hidden</h2>
+<p>E Play Rewards is hidden in the Play build of this app. No ad, offerwall, sponsor or payout provider is connected, no rewards server is configured in this build, the pool is unfunded, and no earnings or cashout are promised. If a future build ever switches rewards on, this policy and the Play Data safety section will be updated before that build ships, naming exactly what then flows where.</p>
+
+<h2>Retention and deletion</h2>
+<p>On-device data stays until you delete a profile, reset a profile, clear the app storage, or uninstall the app; a corrupt-save quarantine copy stays on the device until a newer corruption of the same source replaces it, the app data is cleared, or the app is uninstalled. Last-good market and headline copies expire on their own when they grow too old. We hold no server copy of your data, so there is nothing for us to delete on request; the controls above are the deletion path, and they work without asking us. Feed providers and sites you tap keep their own logs under their own policies; contact them directly about those.</p>
+
+<h2>Security, plain</h2>
+<p>Feed requests travel over HTTPS. Saves sit in app-private storage. The app never asks for a seed phrase, private key, wallet password or payment details, and any page or person asking for those in our name is not us. No system is perfect; the strongest protection here is the shape of the app itself, no account, no server copy, and nothing sensitive collected in the first place.</p>
+
+<h2>Market and news honesty</h2>
+<p>Live boards refresh from public sources with dated prints and honest stale states. They are education only, never financial advice and never a guaranteed profit claim. No trigger, no trade.</p>
+
+<h2>Changes and contact</h2>
+<p>If what the app does with data ever changes, this page changes first or with that build, and the date at the top moves. Questions about this policy: <a href="mailto:mediaetcetera6@gmail.com">mediaetcetera6@gmail.com</a>.</p>
+
+<footer>
+<p>The E Network by AerickM. Local saves, no account, just climb.</p>
+</footer>
+</main>
+</body>
+</html>

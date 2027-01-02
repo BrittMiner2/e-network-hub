@@ -1,0 +1,38 @@
+{
+  "status": "staged-not-swapped",
+  "lane": "4k",
+  "date": "2027-01-01",
+  "encoder": "Pillow WebP quality=80 method=6",
+  "gate": "On-device visual check on Aerick moto g (hero at display size, scrim + type over art), then swap the two require() lines and delete the JPEGs in the same change; expo.webp.enabled=true already set, no config change needed.",
+  "totalSourceBytes": 275523,
+  "totalCandidateBytes": 200202,
+  "totalSavedBytes": 75321,
+  "heroes": [
+    {
+      "name": "hero-network",
+      "source": "assets/hero-network.jpg",
+      "sourceBytes": 131004,
+      "sourceSha256": "26bf5d0100e04fc151448878649e30b3b0781065484542ba59e5d21c0737156a",
+      "candidate": "assets/staged/hero-network.webp",
+      "candidateBytes": 93560,
+      "candidateSha256": "9fe535a0277e8e404dcd0fe09e778d4280853ff722a03a4b63062fef18aa7c7b",
+      "width": 1080,
+      "height": 608,
+      "savedBytes": 37444,
+      "psnrDbVsSource": 36.44
+    },
+    {
+      "name": "hero-eschool",
+      "source": "assets/hero-eschool.jpg",
+      "sourceBytes": 144519,
+      "sourceSha256": "1518a4dd50de4aa042217e573a69025c15e036841ceb5e4d7f78fdcf4ed5581a",
+      "candidate": "assets/staged/hero-eschool.webp",
+      "candidateBytes": 106642,
+      "candidateSha256": "44461dbda04b9b183d0cdb7e2534437ca2df89cdb1e8bc4c0ebd76379b45d960",
+      "width": 1080,
+      "height": 608,
+      "savedBytes": 37877,
+      "psnrDbVsSource": 36.1
+    }
+  ]
+}

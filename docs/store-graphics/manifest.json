@@ -1,0 +1,82 @@
+{
+  "status": "candidates-held-aerick-visual-pick-not-uploaded",
+  "lane": "4al",
+  "date": "2027-01-01",
+  "gate": "Aerick visual pick, then upload in Play Console Step 9 only; app icon in assets/ unchanged either way.",
+  "sources": [
+    {
+      "file": "icon.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 17222,
+      "sha256": "c6825334a468397c53e81da6e132b869d94d814d6d20476e40be72903ebe1116"
+    },
+    {
+      "file": "hero-network.jpg",
+      "width": 1080,
+      "height": 608,
+      "mode": "RGB",
+      "format": "JPEG",
+      "bytes": 131004,
+      "sha256": "26bf5d0100e04fc151448878649e30b3b0781065484542ba59e5d21c0737156a"
+    },
+    {
+      "file": "hero-eschool.jpg",
+      "width": 1080,
+      "height": 608,
+      "mode": "RGB",
+      "format": "JPEG",
+      "bytes": 144519,
+      "sha256": "1518a4dd50de4aa042217e573a69025c15e036841ceb5e4d7f78fdcf4ed5581a"
+    }
+  ],
+  "candidates": [
+    {
+      "file": "icon-512-a-direct.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "format": "PNG",
+      "bytes": 65883,
+      "sha256": "3a610c66b7690e1045e2f0075995ab13f5d01955ac2dcd94b8dba5acfea5dd36"
+    },
+    {
+      "file": "icon-512-b-padded.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "format": "PNG",
+      "bytes": 74746,
+      "sha256": "60e241f054312d37c6138369ddb679cd4f085987fa17f95910fbdbe21750971c"
+    },
+    {
+      "file": "feature-1024x500-a-network.png",
+      "width": 1024,
+      "height": 500,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 820186,
+      "sha256": "f0cf18b577e951bc8c6142088396a80acb7f92fe6543db0a56f452afbab0e787"
+    },
+    {
+      "file": "feature-1024x500-b-eschool.png",
+      "width": 1024,
+      "height": 500,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 920141,
+      "sha256": "5c56f5c73ed10f3f833eeaf492ebad39b470168d6749c41af804955c985e2d50"
+    },
+    {
+      "file": "feature-1024x500-c-network-title.png",
+      "width": 1024,
+      "height": 500,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 795429,
+      "sha256": "72938a574f4cc5350d71b826e8287bb15b4aca88fa4f5dd07f2021c5d7fdf118"
+    }
+  ]
+}

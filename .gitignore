@@ -1,0 +1,29 @@
+# Dependencies and caches: CI installs from package-lock.json, never ship these.
+node_modules/
+.expo/
+
+# Android build output: CI rebuilds it, stale output in a source package
+# is what bloated the 1.1.7 zip with 648 junk files.
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/app/.cxx/
+android/local.properties
+*.apk
+*.aab
+
+# Local screenshots, not source. Real assets live in assets/ and
+# android/app/src/main/res/ and MUST stay tracked, PNGs included:
+# the 1.1.7 source zip dropped every PNG and CI run 53190048956 died on it.
+revyl-*.png
+.DS_Store
+
+# Signing secrets: upload keystore, passwords file and EAS credentials
+# never enter the tree or a source zip; debug keystore stays tracked.
+*.jks
+*.keystore
+!android/app/debug.keystore
+*.p12
+key.properties
+credentials.json

@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#05050D",
+        "foregroundImage": "./assets/icon.png"
+      },
+      "package": "com.thenetwork.hub",
+      "versionCode": 9,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "com.thenetwork.hub",
+      "supportsTablet": true
+    },
+    "name": "The E Network",
+    "orientation": "portrait",
+    "slug": "e-network-hub",
+    "splash": {
+      "backgroundColor": "#05050D",
+      "image": "./assets/icon.png",
+      "resizeMode": "contain"
+    },
+    "userInterfaceStyle": "dark",
+    "version": "1.1.7",
+    "web": {
+      "favicon": "./assets/icon.png"
+    },
+    "scheme": "enetworkhub",
+    "description": "The E Network by AerickM; live news and market data, E School, Galactic Odyssey, ESC, briefings and the DoughDirty song layer. #AerickM #DoughDirty"
+  }
+}
