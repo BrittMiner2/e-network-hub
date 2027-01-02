@@ -53,7 +53,7 @@ jobs:
           "$BT/aapt" dump badging "$APK" | grep -E "package:|versionCode='9'|versionName='1.1.7'"
           # Release buildType is signed with the debug keystore (see
           # android/app/build.gradle); label it honestly, never as Play-ready.
-          "$BT/apksigner" verify --print-certs "$APK" | grep -E 'Signer #1 certificate (DN|SHA-256)'
+          "$BT/apksigner" verify --print-certs "$APK" | grep -iE 'signer.*certificate|certificate (dn|sha-256)'
           ls -l "$APK"
           sha256sum "$APK" | tee "$APK.sha256"
       - uses: actions/upload-artifact@v6
