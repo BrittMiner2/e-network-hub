@@ -13654,7 +13654,7 @@ eq('upgrade level clamp', [pro.clampUpgradeLevel(-2), pro.clampUpgradeLevel(99),
     !/widget|Quick Settings|quick settings|lockscreen|lock screen/.test(code4g6)
     && (code4g6.match(/shortcut/g) || []).length === 1
     && (code4g6.match(/notification/g) || []).length === 1
-    && (code4g6.match(/panel/g) || []).length === 13);
+    && (code4g6.match(/panel/g) || []).length === 15);
   ok('lane4g6 config deps five held exact',
     Object.keys(JSON.parse(read4g6('package.json')).dependencies).length === 5
     && JSON.parse(read4g6('package.json')).dependencies['react-native'] === '0.88.2'
